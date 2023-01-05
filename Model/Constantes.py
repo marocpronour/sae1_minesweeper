@@ -21,4 +21,3 @@ const.ID_MINE = -1
 
 # Ajout de mes propres constantes
 const.RESOLU = "Résolue"
-

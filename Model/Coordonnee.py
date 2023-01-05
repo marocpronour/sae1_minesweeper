@@ -18,4 +18,12 @@ def type_coordonnee(coord: tuple) -> bool:
     return type(coord) == tuple and len(coord) == 2 and type(coord[0]) == int and type(coord[1]) == int \
         and coord[0] >= 0 and coord[1] >= 0
 
+def construireCoordonnee(li: int, co: int) -> tuple:
+    return (li, co)
+
+def getLigneCoordonnee(coordonnee: tuple):
+    return coordonnee[0]
+
+def getColonneCoordonnee(coordonnee: tuple):
+    return coordonnee[1]
 

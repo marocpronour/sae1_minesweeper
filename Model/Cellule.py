@@ -24,3 +24,13 @@ def isContenuCorrect(contenu: int):
         return True
     return False
 
+def construireCellule(contenu = 0, visible = False):
+  return {const.CONTENU : contenu, const.VISIBLE : visible}
+
+
+
+
+
+
+
+

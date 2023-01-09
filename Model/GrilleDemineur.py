@@ -76,4 +76,18 @@ def getNbColonnesGrilleDemineur(grille: list):
         raise TypeError("getNbColonnesGrilleDemineur : Le paramètre n’est pas une grille")
     return len(grille[0])
 
+def isCoordonneeCorrecte(grille: list, coordonnee: tuple) -> bool:
+    if type_grille_demineur(grille) == False or type_coordonnee(coordonnee) == False:
+        raise TypeError("isCoordonneeCorrecte : un des paramètres n’est pas du bon type.")
+    if getLigneCoordonnee(coordonnee) < getNbLignesGrilleDemineur(grille) and getColonneCoordonnee(coordonnee) < getNbColonnesGrilleDemineur(grille):
+        return True
+    return False
+
+def getCelluleGrilleDemineur(grille: list, coordonnee: tuple):
+    if type_grille_demineur(grille) == False or type_coordonnee(coordonnee) == False:
+        raise TypeError("getCelluleGrilleDemineur : un des paramètres n’est pas du bon type.")
+    if isCoordonneeCorrecte(grille, coordonnee) == False:
+        raise IndexError("getCelluleGrilleDemineur : coordonnée non contenue dans la grille.")
+    return grille[coordonnee[0]][coordonnee[1]]
+
 

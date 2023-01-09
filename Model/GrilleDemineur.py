@@ -90,4 +90,19 @@ def getCelluleGrilleDemineur(grille: list, coordonnee: tuple):
         raise IndexError("getCelluleGrilleDemineur : coordonnée non contenue dans la grille.")
     return grille[coordonnee[0]][coordonnee[1]]
 
+def getContenuGrilleDemineur(grille: list, coordonnee: tuple):
+    return getContenuCellule(getCelluleGrilleDemineur(grille, coordonnee))
+
+def setContenuGrilleDemineur(grille: list, coordonnee: tuple, contenu: int):
+    return setContenuCellule(getCelluleGrilleDemineur(grille, coordonnee), contenu)
+
+def isVisibleGrilleDemineur(grille: list, coordonnee: tuple):
+    return isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee))
+
+def setVisibleGrilleDemineur(grille: list, coordonnee: tuple, visible: bool):
+    return setVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee), visible)
+
+def contientMineGrilleDemineur(grille: list, coordonnee: tuple):
+    return contientMineCellule(getCelluleGrilleDemineur(grille, coordonnee))
+
 

@@ -51,4 +51,19 @@ def type_grille_demineur(grille: list) -> bool:
     #         return False
     # return True
 
+def construireGrilleDemineur(nbLignes: int, nbColonnes: int) -> list:
+        if nbLignes <= 0 or nbColonnes <= 0:
+            raise ValueError("construireGrilleDemineur : Le nombre de lignes", nbLignes, "ou de colonnes", nbColonnes,"est négatif ou nul.")
+        if type(nbLignes) != int or type(nbColonnes) != int:
+            raise TypeError("construireGrilleDemineur : Le nombre de lignes", nbLignes, "ou de colonnes", nbColonnes, "n’est pas un entier.")
+        grille = []
+        for i in range(nbLignes):
+            Temp = []
+            for j in range(nbColonnes):
+                Temp = Temp + [construireCellule()]
+
+            grille = grille + [Temp]
+
+        return grille
+
 

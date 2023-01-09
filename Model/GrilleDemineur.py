@@ -105,4 +105,16 @@ def setVisibleGrilleDemineur(grille: list, coordonnee: tuple, visible: bool):
 def contientMineGrilleDemineur(grille: list, coordonnee: tuple):
     return contientMineCellule(getCelluleGrilleDemineur(grille, coordonnee))
 
+def getCoordonneeVoisinsGrilleDemineur(grille: list, coordonnee: tuple) -> list:
+    if type_grille_demineur(grille) == False or type_coordonnee(coordonnee) == False:
+        raise TypeError("getCoordonneeVoisinsGrilleDemineur : un des paramètres n’est pas du bon type.")
+    if isCoordonneeCorrecte(grille, coordonnee) == False:
+        raise IndexError("getCoordonneeVoisinsGrilleDemineur : la coordonnée n’est pas dans la grille.")
+    voisins = []
+    for i in range(max(getLigneCoordonnee(coordonnee) - 1, 0), min(getLigneCoordonnee(coordonnee) + 1, len(grille) - 1) + 1):
+        for j in range(max(getColonneCoordonnee(coordonnee) - 1, 0), min(getColonneCoordonnee(coordonnee) + 1, len(grille[0]) - 1) + 1):
+            if (i, j) != coordonnee and isCoordonneeCorrecte(grille, (i, j)):
+                voisins.append((i, j))
+    return voisins
+
 

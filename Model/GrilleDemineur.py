@@ -144,3 +144,13 @@ def compterMinesVoisinesGrilleDemineur(grille: list) -> None:
                         nb_mines += 1
                         setContenuGrilleDemineur(grille, (ligne, colonne), nb_mines)
     return None
+
+def getNbMinesGrilleDemineur(grille: list) -> int:
+    if not type_grille_demineur(grille):
+        raise ValueError("getNbMinesGrilleDemineur : le paramètre n’est pas une grille.")
+    nb_mines = 0
+    for ligne in range(getNbLignesGrilleDemineur(grille)):
+        for colonne in range(getNbColonnesGrilleDemineur(grille)):
+            if contientMineGrilleDemineur(grille, (ligne, colonne)):
+                nb_mines += 1
+    return nb_mines

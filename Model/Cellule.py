@@ -64,6 +64,12 @@ def isAnnotationCorrecte(annotation: str) -> bool:
         return True
     return False
 
+def getAnnotationCellule(cellule: dict) -> str:
+    if not type_cellule(cellule):
+        raise TypeError("getAnnotationCellule : le paramètre", cellule, "n’est pas une cellule.")
+    if const.ANNOTATION not in cellule:
+        return None
+    return cellule[const.ANNOTATION]
 
 
 

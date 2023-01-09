@@ -131,3 +131,15 @@ def placerMinesGrilleDemineur(grille: list, nb: int, coordonnee: tuple) -> None:
             lstMinePlacer.append(coordonnee_cell)
             mine_placees += 1
     return None
+
+def compterMinesVoisinesGrilleDemineur(grille: list) -> None:
+    for ligne in range(getNbLignesGrilleDemineur(grille)):
+        for colonne in range(getNbColonnesGrilleDemineur(grille)):
+            if not contientMineGrilleDemineur(grille, (ligne, colonne)):
+                voisins = getCoordonneeVoisinsGrilleDemineur(grille, (ligne, colonne))
+                nb_mines = 0
+                for coordonnee in voisins:
+                    if contientMineGrilleDemineur(grille, coordonnee):
+                        nb_mines += 1
+                        setContenuGrilleDemineur(grille, (ligne, colonne), nb_mines)
+    return None

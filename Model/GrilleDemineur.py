@@ -154,3 +154,4 @@ def getNbMinesGrilleDemineur(grille: list) -> int:
             if contientMineGrilleDemineur(grille, (ligne, colonne)):
                 nb_mines += 1
     return nb_mines
+

@@ -25,7 +25,7 @@ def isContenuCorrect(contenu: int):
     return False
 
 def construireCellule(contenu = 0, visible = False):
-  return {const.CONTENU : contenu, const.VISIBLE : visible}
+  return {const.CONTENU : contenu, const.VISIBLE : visible, const.ANNOTATION : None}
 
 def getContenuCellule(cellule: dict):
     return cellule[const.CONTENU]
@@ -59,6 +59,10 @@ def contientMineCellule(cellule: dict) -> bool:
     else:
         return False
 
+def isAnnotationCorrecte(annotation: str) -> bool:
+    if annotation is None or annotation == const.DOUTE or annotation == const.FLAG:
+        return True
+    return False
 
 
 

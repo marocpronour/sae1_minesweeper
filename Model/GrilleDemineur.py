@@ -66,4 +66,14 @@ def construireGrilleDemineur(nbLignes: int, nbColonnes: int) -> list:
 
         return grille
 
+def getNbLignesGrilleDemineur(grille: list):
+    if type_grille_demineur(grille) == False:
+        raise TypeError("getNbLignesGrilleDemineur : Le paramètre n’est pas une grille")
+    return len(grille)
+
+def getNbColonnesGrilleDemineur(grille: list):
+    if type_grille_demineur(grille) == False:
+        raise TypeError("getNbColonnesGrilleDemineur : Le paramètre n’est pas une grille")
+    return len(grille[0])
+
 

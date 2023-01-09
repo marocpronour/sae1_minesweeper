@@ -117,4 +117,17 @@ def getCoordonneeVoisinsGrilleDemineur(grille: list, coordonnee: tuple) -> list:
                 voisins.append((i, j))
     return voisins
 
-
+def placerMinesGrilleDemineur(grille: list, nb: int, coordonnee: tuple) -> None:
+    if nb < 0 or nb > (len(grille)*len(grille[0])-1):
+        raise ValueError("placerMinesGrilleDemineur : Nombre de bombes à placer incorrect.")
+    if not isCoordonneeCorrecte(grille, coordonnee):
+        raise IndexError("placerMinesGrilleDemineur : la coordonnée n'est pas dans le grille.")
+    lstMinePlacer = []
+    mine_placees = 0
+    while mine_placees < nb:
+        coordonnee_cell = (randint(0, len(grille) - 1), randint(0, len(grille[0]) - 1))
+        if coordonnee_cell != coordonnee and not coordonnee_cell in lstMinePlacer:
+            setContenuCellule(grille[getLigneCoordonnee(coordonnee_cell)][getColonneCoordonnee(coordonnee_cell)], const.ID_MINE)
+            lstMinePlacer.append(coordonnee_cell)
+            mine_placees += 1
+    return None

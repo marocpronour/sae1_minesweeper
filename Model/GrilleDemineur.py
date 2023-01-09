@@ -130,6 +130,7 @@ def placerMinesGrilleDemineur(grille: list, nb: int, coordonnee: tuple) -> None:
             setContenuCellule(grille[getLigneCoordonnee(coordonnee_cell)][getColonneCoordonnee(coordonnee_cell)], const.ID_MINE)
             lstMinePlacer.append(coordonnee_cell)
             mine_placees += 1
+    compterMinesVoisinesGrilleDemineur(grille)
     return None
 
 def compterMinesVoisinesGrilleDemineur(grille: list) -> None:

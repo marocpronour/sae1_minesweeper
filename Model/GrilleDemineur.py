@@ -158,4 +158,16 @@ def getNbMinesGrilleDemineur(grille: list) -> int:
 def getAnnotationGrilleDemineur(grille: list, coordonnee: tuple) -> str:
     return getAnnotationCellule(getCelluleGrilleDemineur(grille, coordonnee))
 
+def getMinesRestantesGrilleDemineur(grille: list) -> int:
+    nb_mines = 0
+    nb_flags = 0
+    for i in range(getNbLignesGrilleDemineur(grille)):
+        for j in range(getNbColonnesGrilleDemineur(grille)):
+            coordonnee = (i, j)
+            if contientMineCellule(getCelluleGrilleDemineur(grille, coordonnee)):
+                nb_mines += 1
+            if getAnnotationCellule(getCelluleGrilleDemineur(grille, coordonnee)) == const.FLAG:
+                nb_flags += 1
+    return (nb_mines - nb_flags)
+
 

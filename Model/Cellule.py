@@ -71,6 +71,17 @@ def getAnnotationCellule(cellule: dict) -> str:
         return None
     return cellule[const.ANNOTATION]
 
+def changeAnnotationCellule(cellule: dict) -> None:
+    if not type_cellule(cellule):
+        raise TypeError("changeAnnotationCellule : le paramètre", cellule, "n’est pas une cellule.")
+    annotation = cellule[const.ANNOTATION]
+    if annotation == const.DOUTE:
+        cellule[const.ANNOTATION] = None
+    elif annotation == None:
+        cellule[const.ANNOTATION] = const.FLAG
+    elif annotation == const.FLAG:
+        cellule[const.ANNOTATION] = const.DOUTE
+    return None
 
 
 

@@ -186,3 +186,9 @@ def perduGrilleDemineur(grille: list) -> bool:
                 return True
     return False
 
+def reinitialiserGrilleDemineur(grille: list) -> None:
+    for i in range(getNbLignesGrilleDemineur(grille)):
+        for j in range(getNbColonnesGrilleDemineur(grille)):
+            coordonnee = (i, j)
+            reinitialiserCellule(getCelluleGrilleDemineur(grille, coordonnee))
+    return None

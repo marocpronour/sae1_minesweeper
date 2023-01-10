@@ -83,6 +83,11 @@ def changeAnnotationCellule(cellule: dict) -> None:
         cellule[const.ANNOTATION] = const.DOUTE
     return None
 
+def reinitialiserCellule(cellule: dict) -> None:
+    cellule[const.CONTENU] = 0
+    cellule[const.VISIBLE] = False
+    cellule[const.ANNOTATION] = None
+    return None
 
 
 

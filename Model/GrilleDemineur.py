@@ -177,3 +177,11 @@ def gagneGrilleDemineur(grille: list) -> bool:
             if (not contientMineCellule(getCelluleGrilleDemineur(grille, coordonnee)) and not isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee))) or (getContenuCellule(getCelluleGrilleDemineur(grille, coordonnee)) == const.ID_MINE and getAnnotationCellule(getCelluleGrilleDemineur(grille, coordonnee)) == const.FLAG and isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee))):
                 return False
     return True
+
+def perduGrilleDemineur(grille: list) -> bool:
+    for i in range(getNbLignesGrilleDemineur(grille)):
+        for j in range(getNbColonnesGrilleDemineur(grille)):
+            coordonnee = (i, j)
+            if (contientMineCellule(getCelluleGrilleDemineur(grille, coordonnee)) and isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee))):
+                return True
+    return False

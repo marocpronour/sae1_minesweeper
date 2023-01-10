@@ -185,3 +185,4 @@ def perduGrilleDemineur(grille: list) -> bool:
             if (contientMineCellule(getCelluleGrilleDemineur(grille, coordonnee)) and isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee))):
                 return True
     return False
+

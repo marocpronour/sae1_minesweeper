@@ -170,4 +170,10 @@ def getMinesRestantesGrilleDemineur(grille: list) -> int:
                 nb_flags += 1
     return (nb_mines - nb_flags)
 
-
+def gagneGrilleDemineur(grille: list) -> bool:
+    for i in range(getNbLignesGrilleDemineur(grille)):
+        for j in range(getNbColonnesGrilleDemineur(grille)):
+            coordonnee = (i, j)
+            if (not contientMineCellule(getCelluleGrilleDemineur(grille, coordonnee)) and not isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee))) or (getContenuCellule(getCelluleGrilleDemineur(grille, coordonnee)) == const.ID_MINE and getAnnotationCellule(getCelluleGrilleDemineur(grille, coordonnee)) == const.FLAG and isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee))):
+                return False
+    return True

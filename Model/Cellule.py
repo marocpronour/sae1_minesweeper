@@ -79,3 +79,6 @@ def getAnnotationCellule(cellule: dict) -> str:
 
 
 
+
+
+

@@ -155,3 +155,7 @@ def getNbMinesGrilleDemineur(grille: list) -> int:
                 nb_mines += 1
     return nb_mines
 
+def getAnnotationGrilleDemineur(grille: list, coordonnee: tuple) -> str:
+    return getAnnotationCellule(getCelluleGrilleDemineur(grille, coordonnee))
+
+

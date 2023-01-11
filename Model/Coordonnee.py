@@ -19,11 +19,19 @@ def type_coordonnee(coord: tuple) -> bool:
         and coord[0] >= 0 and coord[1] >= 0
 
 def construireCoordonnee(li: int, co: int) -> tuple:
+    if type(li) != int or type(co) != int:
+        raise TypeError("construireCoordonnee : Le numéro de ligne", li, "ou le numéro de colonne", co, "ne sont pas des entiers")
+    if li < 0 or co < 0:
+        raise ValueError("construireCoordonnee : Le numéro de ligne", li, "ou le numéro de colonne", co, "ne sont pas positifs")
     return (li, co)
 
 def getLigneCoordonnee(coordonnee: tuple):
+    if not type_coordonnee(coordonnee):
+        raise TypeError("getLigneCoordonnee : Le paramètre n’est pas une coordonnée")
     return coordonnee[0]
 
 def getColonneCoordonnee(coordonnee: tuple):
+    if not type_coordonnee(coordonnee):
+        raise TypeError("getColonneCoordonnee : Le paramètre n’est pas une coordonnée")
     return coordonnee[1]
 

@@ -217,3 +217,6 @@ def simplifierGrilleDemineur(grille: list, coordonnee: tuple) -> set:
                             set_coordonnee.update(decouvrirGrilleDemineur(grille, voisin))
                             set_coordonnee.update(simplifierGrilleDemineur(grille, voisin))
     return set_coordonnee
+
+
+

@@ -24,8 +24,12 @@ def isContenuCorrect(contenu: int):
         return True
     return False
 
-def construireCellule(contenu = 0, visible = False):
-  return {const.CONTENU : contenu, const.VISIBLE : visible, const.ANNOTATION : None}
+def construireCellule(contenu: int = 0, visible: bool = False) -> dict:
+    if not isContenuCorrect(contenu):
+        raise ValueError("construireCellule : le contenu", contenu,"n'est pas correct")
+    if type(visible) != bool:
+        raise TypeError("construireCellule :  le second paramètre", visible,"n’est pas un booléen")
+    return {const.CONTENU : contenu, const.VISIBLE : visible, const.ANNOTATION : None}
 
 def getContenuCellule(cellule: dict):
     return cellule[const.CONTENU]

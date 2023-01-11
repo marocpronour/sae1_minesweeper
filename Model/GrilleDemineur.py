@@ -192,3 +192,14 @@ def reinitialiserGrilleDemineur(grille: list) -> None:
             coordonnee = (i, j)
             reinitialiserCellule(getCelluleGrilleDemineur(grille, coordonnee))
     return None
+
+def decouvrirGrilleDemineur(grille: list, coordonnee: tuple) -> set:
+    set_coordonnee = set()
+    if not isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee)):
+        setVisibleGrilleDemineur(grille, coordonnee, True)
+        set_coordonnee.add(coordonnee)
+    if getContenuGrilleDemineur(grille, coordonnee) == 0:
+        for voisin in getCoordonneeVoisinsGrilleDemineur(grille, coordonnee):
+            if not isVisibleGrilleDemineur(grille, voisin):
+                set_coordonnee.update(decouvrirGrilleDemineur(grille, voisin))
+    return set_coordonnee

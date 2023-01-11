@@ -203,3 +203,17 @@ def decouvrirGrilleDemineur(grille: list, coordonnee: tuple) -> set:
             if not isVisibleGrilleDemineur(grille, voisin):
                 set_coordonnee.update(decouvrirGrilleDemineur(grille, voisin))
     return set_coordonnee
+
+def simplifierGrilleDemineur(grille: list, coordonnee: tuple) -> set:
+    set_coordonnee = set()
+    nb_flags = 0
+    if isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee)):
+        for voisin in getCoordonneeVoisinsGrilleDemineur(grille, coordonnee):
+            if getAnnotationCellule(getCelluleGrilleDemineur(grille, voisin)) == const.FLAG:
+                nb_flags += 1
+                if nb_flags == getContenuGrilleDemineur(grille, coordonnee):
+                    for voisin in getCoordonneeVoisinsGrilleDemineur(grille, coordonnee):
+                        if not isVisibleGrilleDemineur(grille, voisin):
+                            set_coordonnee.update(decouvrirGrilleDemineur(grille, voisin))
+                            set_coordonnee.update(simplifierGrilleDemineur(grille, voisin))
+    return set_coordonnee

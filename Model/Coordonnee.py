@@ -37,7 +37,7 @@ def getLigneCoordonnee(coordonnee: tuple) -> int:
     Cette fonction renvoie le numéro de ligne d'une coordonnée.
 
     :param coordonnee: la coordonnée (tuple)
-    :return Le numéro de ligne de la coordonnée (int)
+    :return: Le numéro de ligne de la coordonnée (int)
     """
     if not type_coordonnee(coordonnee):
         raise TypeError("getLigneCoordonnee : Le paramètre n’est pas une coordonnée")
@@ -48,7 +48,7 @@ def getColonneCoordonnee(coordonnee: tuple) -> int:
     Cette fonction renvoie le numéro de colonne d'une coordonnée.
 
     :param coordonnee: la coordonnée (tuple)
-    :return Le numéro de colonne de la coordonnée (int)
+    :return: Le numéro de colonne de la coordonnée (int)
     """
     if not type_coordonnee(coordonnee):
         raise TypeError("getColonneCoordonnee : Le paramètre n’est pas une coordonnée")

@@ -19,7 +19,7 @@ def type_cellule(cell: dict) -> bool:
         and type(cell[const.VISIBLE] == bool) and type(cell[const.CONTENU]) == int \
         and (0 <= cell[const.CONTENU] <= 8 or cell[const.CONTENU] == const.ID_MINE)
 
-def isContenuCorrect(contenu: int):
+def isContenuCorrect(contenu: int) -> bool:
     if (type(contenu) == int and contenu >= 0 and contenu <= 8) or contenu == const.ID_MINE :
         return True
     return False

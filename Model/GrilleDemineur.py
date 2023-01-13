@@ -93,13 +93,13 @@ def getCelluleGrilleDemineur(grille: list, coordonnee: tuple):
 def getContenuGrilleDemineur(grille: list, coordonnee: tuple):
     return getContenuCellule(getCelluleGrilleDemineur(grille, coordonnee))
 
-def setContenuGrilleDemineur(grille: list, coordonnee: tuple, contenu: int):
+def setContenuGrilleDemineur(grille: list, coordonnee: tuple, contenu: int) -> None:
     return setContenuCellule(getCelluleGrilleDemineur(grille, coordonnee), contenu)
 
 def isVisibleGrilleDemineur(grille: list, coordonnee: tuple):
     return isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee))
 
-def setVisibleGrilleDemineur(grille: list, coordonnee: tuple, visible: bool):
+def setVisibleGrilleDemineur(grille: list, coordonnee: tuple, visible: bool) -> None:
     return setVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee), visible)
 
 def contientMineGrilleDemineur(grille: list, coordonnee: tuple):

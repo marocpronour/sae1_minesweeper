@@ -19,18 +19,37 @@ def type_coordonnee(coord: tuple) -> bool:
         and coord[0] >= 0 and coord[1] >= 0
 
 def construireCoordonnee(li: int, co: int) -> tuple:
+    """
+    Cette fonction construit une coordonnée à partir de deux entiers li (numéro de ligne) et co (numéro de colonne).
+
+    :param li: le numéro de ligne (int)
+    :param co: le numéro de colonne (int)
+    :return (li, co): La coordonnée sous forme de tuple (li, co)
+    """
     if type(li) != int or type(co) != int:
         raise TypeError("construireCoordonnee : Le numéro de ligne", li, "ou le numéro de colonne", co, "ne sont pas des entiers")
     if li < 0 or co < 0:
         raise ValueError("construireCoordonnee : Le numéro de ligne", li, "ou le numéro de colonne", co, "ne sont pas positifs")
     return (li, co)
 
-def getLigneCoordonnee(coordonnee: tuple):
+def getLigneCoordonnee(coordonnee: tuple) -> int:
+    """
+    Cette fonction renvoie le numéro de ligne d'une coordonnée.
+
+    :param coordonnee: la coordonnée (tuple)
+    :return Le numéro de ligne de la coordonnée (int)
+    """
     if not type_coordonnee(coordonnee):
         raise TypeError("getLigneCoordonnee : Le paramètre n’est pas une coordonnée")
     return coordonnee[0]
 
-def getColonneCoordonnee(coordonnee: tuple):
+def getColonneCoordonnee(coordonnee: tuple) -> int:
+    """
+    Cette fonction renvoie le numéro de colonne d'une coordonnée.
+
+    :param coordonnee: la coordonnée (tuple)
+    :return Le numéro de colonne de la coordonnée (int)
+    """
     if not type_coordonnee(coordonnee):
         raise TypeError("getColonneCoordonnee : Le paramètre n’est pas une coordonnée")
     return coordonnee[1]

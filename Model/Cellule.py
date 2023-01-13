@@ -40,9 +40,9 @@ def isVisibleCellule(cellule: dict):
 def setContenuCellule(cellule: dict, contenu: int) -> None:
     if type(contenu) != int:
         raise TypeError("setContenuCellule : Le second paramètre n’est pas un entier.")
-    if type_cellule(cellule) == False:
+    if not type_cellule(cellule):
         raise TypeError("setContenuCellule : Le premier paramètre n’est pas une cellule.")
-    if isContenuCorrect(contenu) == False:
+    if not isContenuCorrect(contenu):
         raise ValueError("setContenuCellule : la valeur du contenu", contenu, "n’est pas correcte.")
     cellule.update({const.CONTENU: contenu})
     return None
@@ -50,13 +50,13 @@ def setContenuCellule(cellule: dict, contenu: int) -> None:
 def setVisibleCellule(cellule: dict, visible: bool) -> None:
     if type(visible) != bool:
         raise TypeError("setVisibleCellule : Le second paramètre n’est pas un booléen.")
-    if type_cellule(cellule) == False:
+    if not type_cellule(cellule):
         raise TypeError("setVisibleCellule : Le premier paramètre n’est pas une cellule.")
     cellule.update({const.VISIBLE: visible})
     return None
 
 def contientMineCellule(cellule: dict) -> bool:
-    if type_cellule(cellule) == False:
+    if not type_cellule(cellule):
         raise TypeError("contientMineCellule : Le paramètre n’est pas une cellule.")
     if cellule[const.CONTENU] == const.ID_MINE:
         return True

@@ -67,26 +67,26 @@ def construireGrilleDemineur(nbLignes: int, nbColonnes: int) -> list:
         return grille
 
 def getNbLignesGrilleDemineur(grille: list):
-    if type_grille_demineur(grille) == False:
+    if not type_grille_demineur(grille):
         raise TypeError("getNbLignesGrilleDemineur : Le paramètre n’est pas une grille")
     return len(grille)
 
 def getNbColonnesGrilleDemineur(grille: list):
-    if type_grille_demineur(grille) == False:
+    if not type_grille_demineur(grille):
         raise TypeError("getNbColonnesGrilleDemineur : Le paramètre n’est pas une grille")
     return len(grille[0])
 
 def isCoordonneeCorrecte(grille: list, coordonnee: tuple) -> bool:
-    if type_grille_demineur(grille) == False or type_coordonnee(coordonnee) == False:
+    if not type_grille_demineur(grille) or not type_coordonnee(coordonnee):
         raise TypeError("isCoordonneeCorrecte : un des paramètres n’est pas du bon type.")
     if getLigneCoordonnee(coordonnee) < getNbLignesGrilleDemineur(grille) and getColonneCoordonnee(coordonnee) < getNbColonnesGrilleDemineur(grille):
         return True
     return False
 
 def getCelluleGrilleDemineur(grille: list, coordonnee: tuple):
-    if type_grille_demineur(grille) == False or type_coordonnee(coordonnee) == False:
+    if not type_grille_demineur(grille) or not type_coordonnee(coordonnee):
         raise TypeError("getCelluleGrilleDemineur : un des paramètres n’est pas du bon type.")
-    if isCoordonneeCorrecte(grille, coordonnee) == False:
+    if not isCoordonneeCorrecte(grille, coordonnee):
         raise IndexError("getCelluleGrilleDemineur : coordonnée non contenue dans la grille.")
     return grille[coordonnee[0]][coordonnee[1]]
 
@@ -106,9 +106,9 @@ def contientMineGrilleDemineur(grille: list, coordonnee: tuple):
     return contientMineCellule(getCelluleGrilleDemineur(grille, coordonnee))
 
 def getCoordonneeVoisinsGrilleDemineur(grille: list, coordonnee: tuple) -> list:
-    if type_grille_demineur(grille) == False or type_coordonnee(coordonnee) == False:
+    if not type_grille_demineur(grille) or not type_coordonnee(coordonnee):
         raise TypeError("getCoordonneeVoisinsGrilleDemineur : un des paramètres n’est pas du bon type.")
-    if isCoordonneeCorrecte(grille, coordonnee) == False:
+    if not isCoordonneeCorrecte(grille, coordonnee):
         raise IndexError("getCoordonneeVoisinsGrilleDemineur : la coordonnée n’est pas dans la grille.")
     voisins = []
     for i in range(max(getLigneCoordonnee(coordonnee) - 1, 0), min(getLigneCoordonnee(coordonnee) + 1, len(grille) - 1) + 1):

@@ -211,12 +211,49 @@ def simplifierGrilleDemineur(grille: list, coordonnee: tuple) -> set:
         for voisin in getCoordonneeVoisinsGrilleDemineur(grille, coordonnee):
             if getAnnotationCellule(getCelluleGrilleDemineur(grille, voisin)) == const.FLAG:
                 nb_flags += 1
-                if nb_flags == getContenuGrilleDemineur(grille, coordonnee):
-                    for voisin in getCoordonneeVoisinsGrilleDemineur(grille, coordonnee):
-                        if not isVisibleGrilleDemineur(grille, voisin):
-                            set_coordonnee.update(decouvrirGrilleDemineur(grille, voisin))
-                            set_coordonnee.update(simplifierGrilleDemineur(grille, voisin))
+        if nb_flags == getContenuGrilleDemineur(grille, coordonnee):
+            for voisin in getCoordonneeVoisinsGrilleDemineur(grille, coordonnee):
+                if not isVisibleGrilleDemineur(grille, voisin) and getAnnotationCellule(getCelluleGrilleDemineur(grille, voisin)) != const.FLAG:
+                    set_coordonnee.update(decouvrirGrilleDemineur(grille, voisin))
+                    set_coordonnee.update(simplifierGrilleDemineur(grille, voisin))
     return set_coordonnee
+
+def ajouterFlagsGrilleDemineur(grille: list, coordonnee: tuple) -> set:
+    set_coordonnee = set()
+    nb_non_decouvertes = 0
+    if isVisibleCellule(getCelluleGrilleDemineur(grille, coordonnee)) and getContenuGrilleDemineur(grille, coordonnee) > 0:
+        for voisin in getCoordonneeVoisinsGrilleDemineur(grille, coordonnee):
+            if not isVisibleGrilleDemineur(grille, voisin):
+                nb_non_decouvertes += 1
+        if nb_non_decouvertes == getContenuGrilleDemineur(grille, coordonnee):
+            for voisin in getCoordonneeVoisinsGrilleDemineur(grille, coordonnee):
+                if not isVisibleGrilleDemineur(grille, voisin) and getAnnotationCellule(getCelluleGrilleDemineur(grille, voisin)) != const.FLAG:
+                    changeAnnotationCellule(getCelluleGrilleDemineur(grille, voisin))
+                    set_coordonnee.add(voisin)
+    return set_coordonnee
+
+def simplifierToutGrilleDemineur(grille: list) -> tuple:
+    set_coordonnee_visible = set()
+    set_coordonnee_flag = set()
+    modification = True
+    while modification:
+        modification = False
+        for i in range(getNbLignesGrilleDemineur(grille)):
+            for j in range(getNbColonnesGrilleDemineur(grille)):
+                coordonnee = (i, j)
+                if coordonnee not in set_coordonnee_visible or coordonnee not in set_coordonnee_flag:
+                    visible_temp = simplifierGrilleDemineur(grille, coordonnee)
+                    flag_temp = ajouterFlagsGrilleDemineur(grille, coordonnee)
+                    if visible_temp or flag_temp:
+                        modification = True
+                        set_coordonnee_visible.update(visible_temp)
+                        set_coordonnee_flag.update(flag_temp)
+    return (set_coordonnee_visible, set_coordonnee_flag)
+
+
+
+
+
 
 
 
